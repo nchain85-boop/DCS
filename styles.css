@@ -42,7 +42,7 @@ main>section{padding:clamp(4rem,9vw,8rem) var(--gut)}
 /* three plates */
 .plates{display:grid;gap:1rem;margin-top:clamp(2rem,4vw,3.5rem)}
 .p{display:flex;flex-direction:column;padding:1.5rem;color:#fff;background:var(--plate)}
-.p h3{margin-top:auto;padding-top:clamp(2.5rem,12vw,13rem);font-size:clamp(2.6rem,4.6vw,4rem);letter-spacing:-.03em;padding-bottom:.7rem;border-bottom:2px solid}
+.p h3{margin-top:auto;padding-top:1.4rem;font-size:clamp(2.6rem,4.6vw,4rem);letter-spacing:-.03em;padding-bottom:.7rem;border-bottom:2px solid}
 .p.b{background:var(--polo)}.p.c{background:#fff;color:var(--plate);box-shadow:inset 0 0 0 2px var(--plate)}
 .p ul{list-style:none;padding:0}
 .p li+li{border-top:1px solid rgb(255 255 255/.28)}.p.c li+li{border-color:rgb(90 21 38/.25)}
@@ -53,7 +53,7 @@ main>section{padding:clamp(4rem,9vw,8rem) var(--gut)}
 
 /* sensitive work: no plate, no noise */
 .care{border-top:1px solid var(--thread);display:grid;gap:2.5rem}
-.care dl{display:grid;gap:1.75rem}.care dt{font:500 1.7rem/1.15 var(--serif);color:var(--plate)}.care dd{margin:.3rem 0 0;max-width:34rem;color:var(--soft)}
+.care dl{display:grid;align-content:start;gap:1.75rem}.care dt{font:500 1.7rem/1.15 var(--serif);color:var(--plate)}.care dd{margin:.3rem 0 0;max-width:34rem;color:var(--soft)}
 .care .tel{display:inline-block;margin-top:.4rem;padding:.3rem 0;font:500 clamp(2.2rem,4.4vw,3.4rem)/1.1 var(--serif);color:var(--polo);text-underline-offset:.14em;text-decoration-thickness:2px;white-space:nowrap}
 
 /* proof: the back of the polo */
@@ -82,8 +82,8 @@ footer{background:var(--plate);color:#fff;padding:3rem var(--gut)}footer p+p{mar
 @media (min-width:768px){
  .two{grid-template-columns:1fr 1fr}
  .under{grid-template-columns:1fr auto;align-items:end}
- .plates{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto;row-gap:0}
- .p{display:grid;grid-row:span 3;grid-template-rows:subgrid}.p ul{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+ .plates{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto auto;row-gap:0}
+ .p{display:grid;grid-row:span 4;grid-template-rows:subgrid}.p ul{display:grid;grid-row:span 2;grid-template-rows:subgrid}
  .care,.contact,.detail,.polo .grid{grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem)}
 }
 @media (max-width:767px){
@@ -100,7 +100,7 @@ footer{background:var(--plate);color:#fff;padding:3rem var(--gut)}footer p+p{mar
 
 /* home hero film */
 .home{position:relative;overflow:hidden}.film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .9s}
-.home>:not(.film){position:relative}.home .rule{z-index:2}.dusty .cloth{will-change:transform}
+.home>:not(.film,.photo){position:relative}.home .rule{z-index:2}.dusty .cloth{will-change:transform}
 /* inner pages */
 .plate.inner{min-height:0}.inner h1{font-size:clamp(2.8rem,8vw,6.75rem);padding-top:clamp(4rem,9vw,8rem);max-width:12em}
 .say{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.4;max-width:34rem}
@@ -139,3 +139,18 @@ fieldset{border:0;padding:0;min-width:0}legend{font:500 1.7rem/1.15 var(--serif)
 footer nav{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin-bottom:1.5rem}footer nav a{display:inline-flex;align-items:center;min-height:2.75rem}
 .bar.one{grid-template-columns:1fr}
 @media (min-width:900px){.builder{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem)}.sheet-in{position:sticky;top:1.25rem}}
+
+/* photographs: swap the files in assets/ for DCS's own */
+.plate{position:relative;overflow:hidden;isolation:isolate}.plate.inner{min-height:min(48rem,calc(100svh - 3rem))}
+.photo{position:absolute;inset:0;z-index:-2}.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.home .photo img{object-position:60% 45%}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(90 21 38/.86),rgb(90 21 38/.72) 5.5rem,rgb(90 21 38/.05) 10.5rem)}
+h1{position:relative;--pt:3rem}.inner h1{--pt:clamp(4rem,9vw,8rem)}.plate h1::before{content:"";position:absolute;z-index:-1;inset:calc(var(--pt) - 5rem) -100vw -60rem;background:linear-gradient(rgb(90 21 38/0),rgb(90 21 38/.68) 5.5rem,rgb(90 21 38/.84) 16rem,var(--plate) 26rem)}
+.p>img{display:block;width:calc(100% + 3rem);max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:-1.5rem -1.5rem 0}
+.p.c>img{width:calc(100% + 3rem - 4px);margin:calc(-1.5rem + 2px) calc(-1.5rem + 2px) 0}
+img.side{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-top:2rem}.polo img.side{margin:0 0 2rem}
+@media (max-width:767px){.plate.inner{min-height:calc(100svh - 8.6rem)}.plate h1::before{background:linear-gradient(rgb(90 21 38/0),rgb(90 21 38/.7) 5.5rem,rgb(90 21 38/.9) 12rem,var(--plate) 18rem)}}
+.home h1{font-size:clamp(3.4rem,9.6vw,9.5rem)}
+.inner .cloth{width:clamp(54px,6.5vw,92px)}.inner .rule{margin-top:clamp(1.6rem,3vw,2.6rem)}
+.pic-window img{object-position:60% 25%}.pic-wellbeing img{object-position:50% 85%}.pic-construction img{object-position:20% 50%}.pic-domestic img{object-position:30% 40%}
+@media (max-width:767px){.pic-construction img{object-position:6% 50%}.pic-domestic img{object-position:18% 40%}.pic-window img{object-position:72% 50%}}
