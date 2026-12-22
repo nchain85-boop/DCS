@@ -30,11 +30,11 @@ document.querySelectorAll('.builder').forEach(root => {
   let key = root.dataset.start || 'domestic-cleaning';
   const radios = (name, list, on) => list.map((x, i) => `<label class="chip"><input type="radio" name="${name}" value="${x}"${(on ? x === on : !i) ? ' checked' : ''}><span>${x}</span></label>`).join('');
   root.innerHTML = `<form>
-    <fieldset><legend>The job</legend><div class="chips">${Object.entries(JOBS).map(([k, v]) => `<label class="chip"><input type="radio" name="job" value="${k}"${k === key ? ' checked' : ''}><span>${v.n}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend>The job</legend><div class="chips jobs">${Object.entries(JOBS).map(([k, v]) => `<label class="chip"><input type="radio" name="job" value="${k}"${k === key ? ' checked' : ''}><span>${v.n}</span></label>`).join('')}</div></fieldset>
     <div class="vary"></div>
-    <div class="two"><label>Your name<input name="who" autocomplete="name" required></label><label>Postcode<input name="postcode" autocomplete="postal-code" autocapitalize="characters" required></label></div>
+    <fieldset><legend>Your details</legend><div class="fields"><div class="two"><label>Your name<input name="who" autocomplete="name" required></label><label>Postcode<input name="postcode" autocomplete="postal-code" autocapitalize="characters" required></label></div>
     <div class="two"><label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label><label>Date you have in mind (optional)<input name="date" type="date"></label></div>
-    <label>Anything else? (optional)<textarea name="notes"></textarea></label>
+    <label>Anything else? (optional)<textarea name="notes"></textarea></label></div></fieldset>
   </form>
   <aside class="sheet" aria-label="Your job sheet"><div class="sheet-in"><p class="mark"><b>DCS</b><span class="caps">Job sheet</span></p><dl></dl><p class="guide" hidden></p>
     <button class="btn" type="button" data-send>Email it to DCS</button><button class="btn copy" type="button" data-copy>Copy the text</button>
@@ -103,7 +103,8 @@ if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const w = film.width = hero.clientWidth, h = film.height = hero.clientHeight;
   x.fillStyle = 'rgba(214,196,190,.30)'; x.fillRect(0, 0, w, h);
   for (let i = 0; i < w * h / 260; i++) { x.fillStyle = `rgba(240,226,220,${Math.random() * .22})`; x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); }
-  x.clearRect(0, cloth.getBoundingClientRect().bottom - hero.getBoundingClientRect().top - 2, w, h); // keep the small print and buttons clear
+  const pic = hero.querySelector('.photo').getBoundingClientRect(), picTop = pic.top - hero.getBoundingClientRect().top;
+  x.clearRect(0, 0, w, picTop); x.clearRect(0, picTop + pic.height, w, h); // dust lies on the photograph only
   x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineJoin = 'round';
   hero.classList.add('dusty');
   const cw = cloth.clientWidth, ch = cloth.clientHeight, base = cloth.getBoundingClientRect(), hb = hero.getBoundingClientRect();
@@ -120,12 +121,13 @@ if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }
   function move(e) {
     if (e.pointerType !== 'mouse') return;
-    const b = hero.getBoundingClientRect(); wipe(e.clientX - b.left, e.clientY - b.top, 170);
+    const b = hero.getBoundingClientRect(); if (e.clientY - b.top < picTop) { last = null; return; } // never over the menu
+    wipe(e.clientX - b.left, e.clientY - b.top, 170);
     clearTimeout(idle); idle = setTimeout(finish, 2500);
   }
-  // First pass by itself: across the headline, line by line, ending on the rule
-  const t = hero.querySelector('h1').getBoundingClientRect(), top = t.top - hb.top + parseFloat(getComputedStyle(hero.querySelector('h1')).paddingTop), bottom = home[1];
-  const rows = Math.max(2, Math.round((bottom - top) / 110)), band = (bottom - top) / rows, path = [];
+  // First pass by itself: across the photograph, line by line, ending on the rule
+  const top = picTop + 30, bottom = home[1];
+  const rows = Math.max(2, Math.round((bottom - top) / 130)), band = (bottom - top) / rows, path = [];
   for (let i = 0; i <= rows; i++) { const y = top + band * i, l = [w * .03, y], r = [i === rows ? home[0] : w * .97, y]; path.push(...((rows - i) % 2 ? [r, l] : [l, r])); }
   const len = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), total = len.reduce((a, b) => a + b);
   let t0;
@@ -138,3 +140,7 @@ if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     idle = setTimeout(finish, matchMedia('(hover: hover)').matches ? 6000 : 500);
   });
 }
+
+// Phone menu: close after a choice, on Escape, or on a tap elsewhere
+document.addEventListener('click', e => document.querySelectorAll('.menu[open]').forEach(m => { if (!m.contains(e.target) || e.target.closest('a')) m.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.menu[open]').forEach(m => { m.open = false; m.querySelector('summary').focus(); }); });
